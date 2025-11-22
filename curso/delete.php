@@ -1,0 +1,2 @@
+
+<?php require_once __DIR__ . '/../auth.php'; require_once __DIR__ . '/../db.php'; require_once __DIR__ . '/../flash.php'; $id=(int)($_GET['id']??0); if($id){ $stmt=$mysqli->prepare("DELETE FROM curso WHERE id=?"); $stmt->bind_param('i',$id); if($stmt->execute()){ set_flash('success','Curso excluído com sucesso.'); } else { set_flash('warning','Não é possível excluir: existem alunos vinculados a este curso.'); } } header('Location: /curso/'); exit; ?>
