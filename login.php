@@ -26,7 +26,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     body{display:flex;align-items:center;justify-content:center;height:100vh;background:#f7f7f7}
   </style>
 </head>
-<body>
+<body> 
 <div class="card shadow" style="min-width:360px;">
   <div class="card-body">
     <div class="text-center mb-3">
