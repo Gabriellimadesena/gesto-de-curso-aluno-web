@@ -1,6 +1,10 @@
 <?php
 require_once __DIR__ . '/db.php';
 require_once __DIR__ . '/config.php';
+/*
+// usuário: admin
+// senha: 1234
+*/
 session_start();
 $erro = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {

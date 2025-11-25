@@ -18,7 +18,8 @@ if ($q !== '') {
 $sqlCount = "SELECT COUNT(*) AS total FROM curso c $where";
 $stmt = $mysqli->prepare($sqlCount); if ($types) $stmt->bind_param($types, ...$params); $stmt->execute();
 $total = $stmt->get_result()->fetch_assoc()['total'] ?? 0; $pages = max(1, ceil($total/$limit));
-$sql = "SELECT c.id, c.nome, c.duracao FROM curso c $where ORDER BY c.nome ASC LIMIT ? OFFSET ?";
+// Alteração: ordenar por ID ao invés de nome
+$sql = "SELECT c.id, c.nome, c.duracao FROM curso c $where ORDER BY c.id ASC LIMIT ? OFFSET ?";
 if ($types) { $typesPage=$types.'ii'; $paramsPage=$params; } else { $typesPage='ii'; $paramsPage=[]; }
 $paramsPage[] = &$limit; $paramsPage[] = &$offset;
 $stmt = $mysqli->prepare($sql); $stmt->bind_param($typesPage, ...$paramsPage); $stmt->execute(); $res=$stmt->get_result();

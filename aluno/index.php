@@ -1,4 +1,3 @@
-
 <?php
 require_once __DIR__ . '/../auth.php';
 require_once __DIR__ . '/../db.php';
@@ -18,7 +17,8 @@ if ($q !== '') {
 $sqlCount = "SELECT COUNT(*) AS total FROM aluno a JOIN curso c ON c.id=a.curso_id $where";
 $stmt = $mysqli->prepare($sqlCount); if ($types) $stmt->bind_param($types, ...$params); $stmt->execute();
 $total = $stmt->get_result()->fetch_assoc()['total'] ?? 0; $pages = max(1, ceil($total/$limit));
-$sql = "SELECT a.id, a.nome, a.matricula, c.nome AS curso FROM aluno a JOIN curso c ON c.id=a.curso_id $where ORDER BY a.nome ASC LIMIT ? OFFSET ?";
+// Alteração: ordenar por ID ao invés de nome
+$sql = "SELECT a.id, a.nome, a.matricula, c.nome AS curso FROM aluno a JOIN curso c ON c.id=a.curso_id $where ORDER BY a.id ASC LIMIT ? OFFSET ?";
 if ($types) { $typesPage=$types.'ii'; $paramsPage=$params; } else { $typesPage='ii'; $paramsPage=[]; }
 $paramsPage[] = &$limit; $paramsPage[] = &$offset;
 $stmt = $mysqli->prepare($sql); $stmt->bind_param($typesPage, ...$paramsPage); $stmt->execute(); $res=$stmt->get_result();
